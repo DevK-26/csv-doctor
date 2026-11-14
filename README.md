@@ -36,3 +36,15 @@ python -m pytest tests/ -v
 3. Privacy by architecture: raw files are never stored; auto-deleted
    within 1 hour. The LLM receives only a masked facts pack.
 4. ₹0 model cost: free tiers only, every call logged and cached by file hash.
+
+## Web app (Phase C2)
+```bash
+# engine (CORS allows http://localhost:3000; override with CSV_DOCTOR_WEB_ORIGIN)
+cd services/engine && uvicorn app.main:app --port 8000
+# web (engine URL from NEXT_PUBLIC_ENGINE_URL, default http://localhost:8000)
+cd apps/web && npm install && npm run dev
+```
+The landing page's benchmark numbers are not typed into the UI: they are parsed from
+`services/engine/benchmarks/results/*.md` into `apps/web/lib/benchmarks.json`.
+After re-running a benchmark, refresh them with `cd apps/web && npm run extract-benchmarks`
+(`npm run check-benchmarks` fails if the committed JSON is stale).
