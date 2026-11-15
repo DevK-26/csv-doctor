@@ -16,7 +16,8 @@
     "dev": "next dev",
     "start": "next start",
     "extract-benchmarks": "node scripts/extract-benchmarks.mjs",
-    "check-benchmarks": "node scripts/extract-benchmarks.mjs --check"
+    "check-benchmarks": "node scripts/extract-benchmarks.mjs --check",
+    "check-readme": "node scripts/check-readme-benchmarks.mjs"
   },
   "version": "0.1.0"
 }
